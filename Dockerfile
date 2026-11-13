@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 # =========================
 # STAGE 1 : BUILD
 # =========================
@@ -14,8 +16,20 @@ RUN apt-get update \
 
 ENV IGN_SOCLE_DIR=/usr/local/src/sd-socle
 
-RUN git clone --branch dev --recurse-submodules \
-    http://gitlab.forge-idi.ign.fr/socle/sd-socle $IGN_SOCLE_DIR
+RUN --mount=type=secret,id=gitlab_username \
+    --mount=type=secret,id=gitlab_token \
+    set -eu; \
+    export GITLAB_USERNAME="$(cat /run/secrets/gitlab_username)"; \
+    export GITLAB_TOKEN="$(cat /run/secrets/gitlab_token)"; \
+    export HOME="$(mktemp -d)"; \
+    git config --global credential.helper \
+        '!f() { printf "username=%s\n" "$GITLAB_USERNAME"; printf "password=%s\n" "$GITLAB_TOKEN"; }; f'; \
+    git clone --branch dev --recurse-submodules \
+        https://gitlab.ign.fr/rdi/archivage/commons/socle.git \
+        "$IGN_SOCLE_DIR"; \
+    rm -rf "$HOME"
+
+# COPY ./sd-socle $IGN_SOCLE_DIR
 
 ENV IGN_DATA=$IGN_SOCLE_DIR/data
 
