@@ -6,22 +6,22 @@
         "name": "(gdb) Pipe Launch",
         "type": "cppdbg",
         "request": "launch",
-        "program": "/usr/local/src/sd-socle/bin/unittest-IgnSocle_graphd",
-        "cwd": "/usr/local/src/sd-socle/",
+        "program": "/usr/local/src/socle/bin/unittest-IgnSocle_graphd",
+        "cwd": "/usr/local/src/socle/",
         "args": [],
         "stopAtEntry": true,
         "environment": [{ "name": "config", "value": "Debug" }],
         "externalConsole": true,
         "sourceFileMap": {
-            "/usr/local/src/sd-socle/src":"${workspaceRoot}/sd-socle/src",
-            "/usr/local/src/sd-socle/tests":"${workspaceRoot}/sd-socle/tests",
-            "/usr/local/src/sd-socle/example":"${workspaceRoot}/sd-socle/example",
-            "/usr/local/src/sd-socle/include":"${workspaceRoot}/sd-socle/include"
+            "/usr/local/src/socle/src":"${workspaceRoot}/socle/src",
+            "/usr/local/src/socle/tests":"${workspaceRoot}/socle/tests",
+            "/usr/local/src/socle/example":"${workspaceRoot}/socle/example",
+            "/usr/local/src/socle/include":"${workspaceRoot}/socle/include"
         },
         "pipeTransport": {
             "debuggerPath": "/usr/bin/gdb",
             "pipeProgram": "docker",
-            "pipeArgs": ["exec", "-i", "sd-socle-europe-test_container", "sh", "-c"],
+            "pipeArgs": ["exec", "-i", "socle-europe-test_container", "sh", "-c"],
             "pipeCwd": "${workspaceRoot}"
         },
         "MIMode": "gdb",

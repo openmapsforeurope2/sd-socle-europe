@@ -14,7 +14,7 @@ RUN apt-get update \
       clang \
  && rm -rf /var/lib/apt/lists/*
 
-ENV IGN_SOCLE_DIR=/usr/local/src/sd-socle
+ENV IGN_SOCLE_DIR=/usr/local/src/socle
 
 RUN --mount=type=secret,id=gitlab_username \
     --mount=type=secret,id=gitlab_token \
@@ -29,7 +29,7 @@ RUN --mount=type=secret,id=gitlab_username \
         "$IGN_SOCLE_DIR"; \
     rm -rf "$HOME"
 
-# COPY ./sd-socle $IGN_SOCLE_DIR
+# COPY ./socle $IGN_SOCLE_DIR
 
 ENV IGN_DATA=$IGN_SOCLE_DIR/data
 
@@ -65,7 +65,7 @@ RUN find $CONDA_PREFIX -name "*.a" -delete \
 # =========================
 FROM ubuntu:24.04
 
-ENV IGN_SOCLE_DIR=/usr/local/src/sd-socle \
+ENV IGN_SOCLE_DIR=/usr/local/src/socle \
     CONDA_PREFIX=/opt/conda/envs/ign-socle
 
 COPY --from=build $IGN_SOCLE_DIR/include                      $IGN_SOCLE_DIR/include

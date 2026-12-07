@@ -1,7 +1,7 @@
 PROJECT_NAME=sd-socle-europe-test
 DOCKER_TAG="latest"
 
-git clone --branch mborne --recurse-submodules http://gitlab.forge-idi.ign.fr/socle/sd-socle
+git clone --branch dev --recurse-submodules https://gitlab.ign.fr/rdi/archivage/commons/socle.git
 
 DOCKER_BUILDKIT=1 docker build \
     --no-cache \

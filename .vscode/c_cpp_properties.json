@@ -3,7 +3,7 @@
         {
             "name": "Linux",
             "includePath": [
-                "${workspaceFolder}/sd-socle/**"
+                "${workspaceFolder}/socle/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

@@ -10,7 +10,7 @@ RUN apt-get update \
       clang \
  && rm -rf /var/lib/apt/lists/*
 
-ENV IGN_SOCLE_DIR=/usr/local/src/sd-socle
+ENV IGN_SOCLE_DIR=/usr/local/src/socle
 
 WORKDIR $IGN_SOCLE_DIR
 
@@ -25,7 +25,7 @@ ENV PATH=$CONDA_PREFIX/bin:$PATH
 # intallation de GL/gl.sh
 RUN conda install -y -c conda-forge libgl-devel=1.7
 
-COPY ./sd-socle $IGN_SOCLE_DIR
+COPY ./socle $IGN_SOCLE_DIR
 
 ENV IGN_DATA=$IGN_SOCLE_DIR/data
 
@@ -47,7 +47,7 @@ RUN apt-get update \
       gdb \
  && rm -rf /var/lib/apt/lists/*
 
-ENV IGN_SOCLE_DIR=/usr/local/src/sd-socle \
+ENV IGN_SOCLE_DIR=/usr/local/src/socle \
     CONDA_PREFIX=/opt/conda/envs/ign-socle
 
 COPY --from=build $IGN_SOCLE_DIR/include                      $IGN_SOCLE_DIR/include
